@@ -438,17 +438,18 @@ export default function Home() {
 
         <div className="inner-dashboard relative opacity-0 w-full h-full bg-[#f8f9fa] overflow-hidden">
 
-          {/* Full-bleed Hero Background Image */}
+          {/* Full-bleed Hero Background Video */}
           <div className="absolute inset-0 w-full h-full z-0">
-            <Image
-              src="/Generated Image June 06, 2026 - 3_51PM.jpg"
-              alt="Modern solar-powered office building background"
-              fill
-              priority
-              sizes="100vw"
-              onLoad={() => setIsVideoLoaded(true)}
-              className="object-cover w-full h-full"
-            />
+            <video
+              autoPlay
+              loop
+              muted
+              playsInline
+              onLoadedData={() => setIsVideoLoaded(true)}
+              className="object-cover w-full h-full absolute inset-0"
+            >
+              <source src="/Solar_panels_Sri_Lankan_landscape_202606061721.mp4" type="video/mp4" />
+            </video>
 
             {/* Sky Background is fully visible at the top (No Overlay) */}
 
