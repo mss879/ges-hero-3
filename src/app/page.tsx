@@ -48,6 +48,7 @@ export default function Home() {
   const [isLoading, setIsLoading] = useState(true);
   const [isVideoLoaded, setIsVideoLoaded] = useState(false);
   const [activeTab, setActiveTab] = useState("Home");
+  const [activeVideo, setActiveVideo] = useState<"lanka" | "landscape">("lanka");
 
   useEffect(() => {
     setIsVideoLoaded(true);
@@ -437,6 +438,7 @@ export default function Home() {
           {/* Full-bleed Hero Background Video */}
           <div className="absolute inset-0 w-full h-full z-0">
             <video
+              key={activeVideo}
               autoPlay
               loop
               muted
@@ -444,7 +446,14 @@ export default function Home() {
               onLoadedData={() => setIsVideoLoaded(true)}
               className="object-cover w-full h-full absolute inset-0"
             >
-              <source src="/Solar_panels_Sri_Lankan_landscape_202606061721.mp4" type="video/mp4" />
+              <source
+                src={
+                  activeVideo === "lanka"
+                    ? "/Solar_panels_in_Sri_Lanka_202606061720.mp4"
+                    : "/Solar_panels_Sri_Lankan_landscape_202606061721.mp4"
+                }
+                type="video/mp4"
+              />
             </video>
 
             {/* Sky Background is fully visible at the top (No Overlay) */}
@@ -856,7 +865,7 @@ export default function Home() {
             </header>
 
             {/* Left-Aligned Hero Content Section inside a Snug Black Glassmorphic Container */}
-            <div className="flex-1 flex flex-col items-start justify-end pb-24 sm:pb-28 lg:pb-36 px-2 sm:px-4 z-30 select-none">
+            <div className="flex-1 flex flex-col items-start justify-end pb-24 sm:pb-28 lg:pb-36 px-2 sm:px-4 z-30 select-none gap-4">
 
               <div className="relative overflow-hidden rounded-[20px] sm:rounded-[24px] py-2 sm:py-3 px-5 sm:px-7 bg-black/45 backdrop-blur-md border border-white/10 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.4)] w-fit max-w-full animate-fade-in">
                 {/* Subtle premium white/silver glowing ambient corner */}
@@ -868,6 +877,33 @@ export default function Home() {
                   Empowering Sri Lanka <br />
                   with clean energy.
                 </h1>
+              </div>
+
+              {/* Futuristic Glassmorphic Video Feed Switcher */}
+              <div className="relative overflow-hidden rounded-full py-1.5 px-2 bg-black/55 backdrop-blur-md border border-white/15 shadow-[0_12px_32px_rgba(0,0,0,0.3)] flex items-center gap-1 animate-fade-in pointer-events-auto">
+                <span className="text-[10px] font-bold text-white/50 uppercase tracking-widest pl-2.5 pr-2 select-none">Feed:</span>
+                <button
+                  onClick={() => setActiveVideo("lanka")}
+                  className={`px-3.5 py-1 rounded-full text-[11px] font-bold transition-all duration-300 cursor-pointer flex items-center gap-1.5 ${
+                    activeVideo === "lanka"
+                      ? "bg-[#00AC4E] text-white shadow-[0_2px_8px_rgba(0,172,78,0.4)]"
+                      : "text-white/60 hover:text-white hover:bg-white/5"
+                  }`}
+                >
+                  <span className={`w-1 h-1 rounded-full ${activeVideo === "lanka" ? "bg-white animate-pulse" : "bg-white/40"}`} />
+                  Close-up
+                </button>
+                <button
+                  onClick={() => setActiveVideo("landscape")}
+                  className={`px-3.5 py-1 rounded-full text-[11px] font-bold transition-all duration-300 cursor-pointer flex items-center gap-1.5 ${
+                    activeVideo === "landscape"
+                      ? "bg-[#00AC4E] text-white shadow-[0_2px_8px_rgba(0,172,78,0.4)]"
+                      : "text-white/60 hover:text-white hover:bg-white/5"
+                  }`}
+                >
+                  <span className={`w-1 h-1 rounded-full ${activeVideo === "landscape" ? "bg-white animate-pulse" : "bg-white/40"}`} />
+                  Landscape
+                </button>
               </div>
 
             </div>
