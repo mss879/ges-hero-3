@@ -60,6 +60,7 @@ export default function Home() {
 
   const [batteryCharge, setBatteryCharge] = useState(0);
   const [isFilling, setIsFilling] = useState(true);
+  const [chargeTrigger, setChargeTrigger] = useState(0);
 
   // 24-hour detailed generation data for high-density solar yield chart
   const hourlyData = [
@@ -91,38 +92,33 @@ export default function Home() {
 
   const simulationStartTimeRef = useRef<number>(Date.now());
 
-  // Synchronize battery charge and state with simulated loop time
+  // Synchronize battery charge: Animate from 0 to 100 and stay at 100
   useEffect(() => {
     let animFrameId: number;
 
     const updateBattery = () => {
-      const elapsed = ((Date.now() - simulationStartTimeRef.current) / 1000) % 10; // 10 second loop
-
-      let charge = 0;
-      let filling = true;
+      const elapsed = (Date.now() - simulationStartTimeRef.current) / 1000;
 
       if (elapsed < 4.0) {
-        // First 4 seconds: charge 0% -> 100%
-        charge = (elapsed / 4.0) * 100;
-        filling = true;
+        const charge = (elapsed / 4.0) * 100;
+        setBatteryCharge(Math.max(0, Math.min(100, Math.round(charge))));
+        setIsFilling(true);
+        animFrameId = requestAnimationFrame(updateBattery);
       } else {
-        // Next 6 seconds: drain 100% -> 20%
-        const factor = (elapsed - 4.0) / 6.0;
-        charge = 100 - factor * 80; // goes from 100 to 20
-        filling = false;
+        setBatteryCharge(100);
+        setIsFilling(false);
       }
-
-      setBatteryCharge(Math.max(0, Math.min(100, Math.round(charge))));
-      setIsFilling(filling);
-      animFrameId = requestAnimationFrame(updateBattery);
     };
 
     animFrameId = requestAnimationFrame(updateBattery);
-    return () => cancelAnimationFrame(animFrameId);
-  }, []);
+    return () => {
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+    };
+  }, [chargeTrigger]);
 
   const handleBatteryClick = () => {
     simulationStartTimeRef.current = Date.now();
+    setChargeTrigger(prev => prev + 1);
   };
 
   useEffect(() => {
